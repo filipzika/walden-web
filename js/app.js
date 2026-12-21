@@ -8,7 +8,7 @@
   // Odesílání poptávek na statickém hostingu (GitHub Pages) přes Web3Forms.
   // Klíč získáte zdarma na https://web3forms.com (zadáte e-mail, kam mají poptávky chodit).
   // Klíč je veřejný a e-mailovou adresu neprozradí. Prázdný klíč = odesílání přes api/poptavka.php (PHP hosting).
-  var WEB3FORMS_KEY = '';
+  var WEB3FORMS_KEY = '65521ddc-6f75-46e9-9ddc-dc4b51e88718';
 
   // Odkud se načítá obsazenost. Na GitHub Pages soubor průběžně aktualizuje
   // automatická úloha .github/workflows/kalendar.yml. Na PHP hostingu dejte na první místo 'api/kalendar.php'.
