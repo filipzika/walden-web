@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/890549052.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <meta name="robots" content="noindex"><!-- ZKUŠEBNÍ PROVOZ: po spuštění smazat -->
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -261,6 +262,20 @@
   <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Další fotka">&#8250;</button>
 </div>
 
-<script src="js/app.js?v=6"></script>
+<!-- ZKUŠEBNÍ PROVOZ: až bude web hotový, smažte celý tento <dialog> (a meta robots noindex v hlavičce) -->
+<dialog class="notice" id="testNotice" aria-labelledby="testNoticeTitle" aria-describedby="testNoticeText">
+  <p class="notice__tag">Zkušební provoz</p>
+  <h2 id="testNoticeTitle">Tento web se teprve připravuje</h2>
+  <div id="testNoticeText">
+    <p>Stránka je ve fázi testování a není plně funkční. <strong>Volné termíny v kalendáři zatím neodpovídají skutečnosti.</strong></p>
+    <p>Pro rezervaci použijte Booking.com, nebo nám zavolejte na <a href="tel:+420606045447">+420&nbsp;606&nbsp;045&nbsp;447</a>.</p>
+  </div>
+  <div class="notice__actions">
+    <a class="btn btn--dark" href="https://www.booking.com/hotel/cz/glamping-walden.cs.html" target="_blank" rel="noopener">Rezervovat na Booking.com</a>
+    <button type="button" class="btn" id="testNoticeClose" autofocus>Rozumím, pokračovat</button>
+  </div>
+</dialog>
+
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

@@ -274,3 +274,19 @@ button, a, input, select, textarea { touch-action: manipulation; }
 .reviews__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); gap: 10px 32px; font-size: .95rem; }
 .reviews__list b { color: #e8c9a1; margin-left: 6px; }
 @media (max-width: 560px) { .reviews__list { grid-template-columns: repeat(2, auto); } }
+
+/* Upozornění na zkušební provoz (po spuštění webu lze smazat) */
+.notice { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; padding: clamp(1.5rem, 4vw, 2.25rem); border: 0; border-radius: var(--radius); background: var(--cream); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.notice::backdrop { background: rgba(16,26,21,.62); }
+.notice__tag { display: inline-block; margin: 0 0 .9rem; padding: .3em .8em; border-radius: 999px; background: var(--wood); color: #fff; font: 600 .8rem var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.notice h2 { margin: 0 0 .75rem; font: 600 clamp(1.5rem, 4vw, 1.9rem)/1.2 var(--serif); color: var(--forest); }
+.notice p { margin: 0 0 .8rem; line-height: 1.55; }
+.notice a:not(.btn) { color: var(--wood-dark); font-weight: 600; }
+.notice__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+.notice__actions .btn { flex: 1 1 210px; justify-content: center; text-align: center; min-height: 48px; }
+@media (prefers-reduced-motion: no-preference) {
+  .notice[open] { animation: notice-in .25s ease-out; }
+  @keyframes notice-in { from { opacity: 0; transform: translateY(12px); } }
+}
+.notice__actions .btn--dark { background: transparent; }
+.notice__actions .btn--dark:hover { background: var(--forest); }

@@ -389,4 +389,17 @@
   });
 
   document.getElementById('year').textContent = today.getFullYear();
+
+  /* ---------- Upozornění na zkušební provoz (jednou za návštěvu) ---------- */
+  var notice = document.getElementById('testNotice');
+  if (notice && typeof notice.showModal === 'function') {
+    var seen = false;
+    try { seen = sessionStorage.getItem('walden-test-notice') === '1'; } catch (e) {}
+    if (!seen) notice.showModal();
+    notice.addEventListener('close', function () {
+      try { sessionStorage.setItem('walden-test-notice', '1'); } catch (e) {}
+    });
+    document.getElementById('testNoticeClose').addEventListener('click', function () { notice.close(); });
+    notice.addEventListener('click', function (e) { if (e.target === notice) notice.close(); }); // klik vedle okna
+  }
 })();
