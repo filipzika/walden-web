@@ -5,6 +5,15 @@
   var KONTAKT_TELEFON = '+420 606 045 447'; // záložní kontakt při chybě odeslání
   var MESICU_DOPREDU = 18;                   // jak daleko dopředu lze listovat
 
+  // Odesílání poptávek na statickém hostingu (GitHub Pages) přes Web3Forms.
+  // Klíč získáte zdarma na https://web3forms.com (zadáte e-mail, kam mají poptávky chodit).
+  // Klíč je veřejný a e-mailovou adresu neprozradí. Prázdný klíč = odesílání přes api/poptavka.php (PHP hosting).
+  var WEB3FORMS_KEY = '';
+
+  // Odkud se načítá obsazenost. Na GitHub Pages soubor průběžně aktualizuje
+  // automatická úloha .github/workflows/kalendar.yml. Na PHP hostingu dejte na první místo 'api/kalendar.php'.
+  var KALENDAR_ZDROJE = ['data/obsazenost.json'];
+
   var MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
   var DNY = ['po', 'út', 'st', 'čt', 'pá', 'so', 'ne'];
   var DNY_KRATCE = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
@@ -66,8 +75,9 @@
 
   // Kalendář vykreslíme hned (bez poskočení stránky), obsazenost doplníme po načtení
   setTimeout(render, 0);
-  loadJson('api/kalendar.php')
-    .catch(function () { return loadJson('data/obsazenost.json'); })
+  KALENDAR_ZDROJE.reduce(function (p, url) {
+    return p.catch(function () { return loadJson(url); });
+  }, Promise.reject())
     .then(applyData)
     .catch(function () { $updated.textContent = 'Obsazenost se nepodařilo načíst, termín vám potvrdíme e-mailem.'; })
     .then(render);
@@ -230,6 +240,51 @@
     return null;
   }
 
+  function readJson(r) {
+    return r.json().catch(function () { return {}; });
+  }
+
+  // Odeslání poptávky: Web3Forms (statický hosting), jinak vlastní PHP skript
+  function sendInquiry() {
+    var f = $form.elements;
+    if (f.web.value) return Promise.resolve(); // vyplněná past na roboty: tváříme se, že je odesláno
+
+    if (!WEB3FORMS_KEY) {
+      return fetch('api/poptavka.php', { method: 'POST', body: new FormData($form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          return readJson(r).then(function (j) {
+            if (!r.ok || !j.ok) throw new Error(j.chyba || 'server neodpovídá');
+          });
+        });
+    }
+
+    var n = nights($prijezd.value, $odjezd.value);
+    var data = {
+      access_key: WEB3FORMS_KEY,
+      subject: 'Poptávka Walden: ' + nice($prijezd.value) + ' – ' + nice($odjezd.value) + ' (' + n + ' ' + nocLabel(n) + ')',
+      from_name: 'Glamping Walden – web',
+      replyto: f.email.value.trim(),
+      botcheck: false,
+      'Jméno': f.jmeno.value.trim(),
+      'E-mail': f.email.value.trim(),
+      'Telefon': f.telefon.value.trim() || '–',
+      'Příjezd': nice($prijezd.value),
+      'Odjezd': nice($odjezd.value),
+      'Počet nocí': n,
+      'Počet hostů': f.hoste.value,
+      'Zpráva': f.zprava.value.trim() || '–'
+    };
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      return readJson(r).then(function (j) {
+        if (!r.ok || !j.success) throw new Error('služba neodpovídá');
+      });
+    });
+  }
+
   $form.addEventListener('submit', function (e) {
     e.preventDefault();
     var err = validate();
@@ -239,13 +294,7 @@
     $submit.textContent = 'Odesílám…';
     showMsg('');
 
-    fetch('api/poptavka.php', { method: 'POST', body: new FormData($form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok || !j.ok) throw new Error(j.chyba || 'server neodpovídá');
-          return j;
-        });
-      })
+    sendInquiry()
       .then(function () {
         $form.reset();
         start = end = null;

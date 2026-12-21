@@ -53,7 +53,7 @@ foreach ($cfg['ical_urls'] as $url) {
     }
 }
 
-$rucni = __DIR__ . '/../data/obsazenost.json';
+$rucni = __DIR__ . '/../data/rucni-blokace.json';
 if (is_file($rucni)) {
     $data = json_decode(file_get_contents($rucni), true);
     if (!empty($data['obsazeno'])) {

@@ -1,6 +1,7 @@
 # Glamping Walden – web
 
 Jednostránkový web s kalendářem obsazenosti a poptávkovým formulářem.
+Běží zdarma na GitHub Pages na adrese **https://glampingwalden.cz**.
 
 ## Struktura
 
@@ -8,33 +9,40 @@ Jednostránkový web s kalendářem obsazenosti a poptávkovým formulářem.
 |---|---|
 | `index.html` | Stránka |
 | `css/style.css` | Vzhled |
-| `js/app.js` | Kalendář a odesílání formuláře |
+| `js/app.js` | Kalendář a odesílání formuláře (nahoře nastavení `WEB3FORMS_KEY`, `KONTAKT_TELEFON`) |
 | `img/` | Fotky (úvodní je `890549052.jpg`, galerie v `index.html` v sekci `#galerie`) |
-| `data/obsazenost.json` | Ručně blokované termíny (teď ukázková data – smazat/přepsat) |
-| `api/config.example.php` | Vzor nastavení – zkopírovat jako `api/config.php` (ten se do gitu nenahrává) |
-| `api/kalendar.php` | Stáhne iCal z Bookingu, spojí s ručními blokacemi, vrátí JSON |
-| `api/poptavka.php` | Pošle poptávku e-mailem + uloží zálohu do `api/data/poptavky.csv` |
+| `data/rucni-blokace.json` | **Ručně blokované termíny** mimo Booking – sem zapisujte vlastní rezervace |
+| `data/obsazenost.json` | Vygenerovaná obsazenost (Booking + ruční blokace), ze které čte kalendář – ručně neupravovat |
+| `.github/workflows/web.yml` | Nasazení na GitHub Pages při každé změně a každých 30 minut (obnoví kalendář) |
+| `.github/scripts/kalendar.py` | Stáhne iCal z Bookingu a spojí ho s ručními blokacemi |
 | `ochrana-osobnich-udaju.html` | Zásady zpracování osobních údajů (odkaz pod formulářem a v patičce) |
+| `api/` | Varianta pro PHP webhosting (na GitHub Pages se nenasazuje) |
 
-## Co doplnit před spuštěním
+## Jak web funguje na GitHub Pages
 
-1. Fotky jsou zapojené; další stačí přidat do `img/` a do sekce `#galerie` v `index.html`.
-2. Telefon je v `index.html` (sekce Poptávka) a `KONTAKT_TELEFON` v `js/app.js`. E-mail se na stránce záměrně nezobrazuje.
-3. **`api/config.php`** – zkopírujte `api/config.example.php` jako `api/config.php` a vyplňte:
-   - `prijemce_email` – kam chodí poptávky (na stránce ani v gitu není vidět),
-   - `odesilatel_email` – **doplnit** adresu na doméně webu, jinak může poptávka skončit ve spamu,
-   - `ical_urls` – odkaz na export kalendáře z Booking.com extranetu:
-     *Ceny a dostupnost → Synchronizace kalendářů → Exportovat kalendář*.
-4. **`ochrana-osobnich-udaju.html`** – doplnit jméno provozovatele a IČO (oddíl 1). Poptávky starší 12 měsíců ze souboru `api/data/poptavky.csv` průběžně mazat, jak slibují zásady.
-5. **`data/obsazenost.json`** – vymazat ukázkové termíny (`"obsazeno": []`) nebo zapsat vlastní.
+- **Kalendář:** úloha *Web* v záložce Actions každých 30 minut stáhne obsazenost z Bookingu
+  a web znovu nasadí. Odkaz na kalendář je uložený jako tajný údaj repozitáře `ICAL_URLS`
+  (*Settings → Secrets and variables → Actions*). Odkaz získáte v extranetu Booking.com:
+  *Ceny a dostupnost → Synchronizace kalendářů → Exportovat kalendář*.
+  Víc kalendářů (např. Airbnb) = každý odkaz na nový řádek.
+- **Formulář:** poptávky odesílá služba [Web3Forms](https://web3forms.com) na e-mail zadaný
+  při vytvoření klíče. Klíč se vkládá do `WEB3FORMS_KEY` v `js/app.js` – je veřejný
+  a e-mailovou adresu neprozradí. Bez klíče formulář ukáže chybu s telefonem.
+- **Doména:** v DNS u Českého hostingu míří `glampingwalden.cz` na GitHub Pages
+  (A záznamy `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
+  AAAA `2606:50c0:8000::153` až `2606:50c0:8003::153`, `www` jako CNAME na `filipzika.github.io`).
 
-## Hosting
+## Co doplnit
 
-Stačí běžný webhosting s PHP 7.4+ a funkcí `mail()` (např. Wedos, Forpsi, Active24).
-Celou složku nahrajte přes FTP. Složka `api/data/` musí být zapisovatelná a je chráněná `.htaccess`.
+1. **`ochrana-osobnich-udaju.html`** – jméno provozovatele a IČO (oddíl 1).
+2. **Web3Forms** – v nastavení formuláře zkraťte dobu uchování poptávek (zásady slibují nejvýše 3 roky).
+3. Fotky – další stačí přidat do `img/` a do sekce `#galerie` v `index.html`.
 
-Kalendář se z Bookingu obnovuje každých 15 minut. Obsazenost na webu je orientační –
-termín je vždy potřeba potvrdit hostovi e-mailem.
+## Varianta pro PHP webhosting
+
+Složka `api/` umí totéž na běžném hostingu s PHP 7.4+ a funkcí `mail()`.
+Zkopírujte `api/config.example.php` jako `api/config.php` a vyplňte ho, v `js/app.js` nechte
+`WEB3FORMS_KEY` prázdný a do `KALENDAR_ZDROJE` přidejte na první místo `'api/kalendar.php'`.
 
 ## Lokální náhled
 
@@ -42,5 +50,4 @@ termín je vždy potřeba potvrdit hostovi e-mailem.
 python -m http.server 8123
 ```
 
-Pak otevřít http://localhost:8123. Bez PHP se kalendář načte z `data/obsazenost.json`
-a odeslání formuláře zobrazí chybu s telefonním kontaktem (to je v pořádku).
+Pak otevřít http://localhost:8123.
