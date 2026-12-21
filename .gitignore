@@ -1,0 +1,16 @@
+# Skutečné nastavení s e-mailem a odkazy na kalendář – vzor je v api/config.example.php
+api/config.php
+
+# Data vzniklá na serveru (poptávky hostů, mezipaměť kalendáře)
+api/data/*
+!api/data/.htaccess
+
+# Varianta 2 – zatím jen na zkoušku
+index-v2.html
+css/style-v2.css
+
+# Nastavení editoru a nástrojů
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

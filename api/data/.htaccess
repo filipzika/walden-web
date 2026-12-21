@@ -1,0 +1,2 @@
+# Uložené poptávky a cache nesmí být dostupné z webu
+Require all denied
