@@ -3,7 +3,7 @@
 # vygeneruje data/obsazenost.json, sestaví web ze šablon (sablony/) a obsahu (obsah/) a nasadí ho.
 # Obsah se upravuje v administraci na https://glampingwalden.cz/admin/.
 #
-# Odkaz na kalendář Bookingu se zadává v administraci. Ukládá se zašifrovaně, tajný údaj KALENDAR_KLIC ho rozšifruje.
+# Odkazy na kalendáře Bookingu a Airbnb se zadávají v administraci. Ukládají se zašifrovaně, tajný údaj KALENDAR_KLIC je rozšifruje.
 # Další kalendáře jdou přidat do tajného údaje ICAL_URLS (každý odkaz na nový řádek).
 name: Web
 

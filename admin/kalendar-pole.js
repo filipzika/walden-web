@@ -1,4 +1,4 @@
-/* Pole „ical“ pro administraci: odkaz na export kalendáře z Bookingu.
+/* Pole „ical“ pro administraci: odkaz na export kalendáře z Bookingu nebo Airbnb (volba „sluzba“ v config.yml).
    Odkaz obsahuje přístupový klíč a repozitář je veřejný, proto se zašifruje už v prohlížeči.
    Rozšifruje ho jen .github/scripts/kalendar.py soukromým klíčem z tajného údaje KALENDAR_KLIC. */
 (function () {
@@ -10,12 +10,23 @@
   var React = CMS.React;
   var h = React.createElement;
 
-  function chybaOdkazu(text) {
+  var SLUZBY = {
+    booking: {
+      nazev: 'Booking.com', domena: /(^|\.)booking\.com$/, spatnaCesta: /^\/hotel\//,
+      priklad: 'https://ical.booking.com/…'
+    },
+    airbnb: {
+      nazev: 'Airbnb', domena: /(^|\.)airbnb\.[a-z]{2,3}(\.[a-z]{2})?$/, spatnaCesta: /^\/(rooms|h|hosting|users)?(\/|$)/,
+      priklad: 'https://www.airbnb.cz/calendar/ical/…'
+    }
+  };
+
+  function chybaOdkazu(text, sluzba) {
     var url;
     try { url = new URL(text); } catch (e) { return 'Vložte celý odkaz, začíná na https://'; }
     if (url.protocol !== 'https:') return 'Odkaz musí začínat na https://';
-    if (!/(^|\.)booking\.com$/.test(url.hostname)) return 'Tohle není odkaz z Booking.com.';
-    if (/^\/hotel\//.test(url.pathname)) return 'Tohle je stránka ubytování. Potřebný je odkaz na export kalendáře z extranetu.';
+    if (!sluzba.domena.test(url.hostname)) return 'Tohle není odkaz z ' + sluzba.nazev + '.';
+    if (sluzba.spatnaCesta.test(url.pathname)) return 'Tohle není odkaz na kalendář. Potřebný je odkaz na export kalendáře z ' + sluzba.nazev + '.';
     if (text.length > 300) return 'Odkaz je příliš dlouhý.';
     return null;
   }
@@ -28,11 +39,12 @@
   }
 
   function Pole(props) {
+    var sluzba = SLUZBY[props.field.get('sluzba')];
     var puvodni = React.useRef(props.value || ''); // uložená hodnota, ke které se vrací „Zpět“
     var posledni = React.useRef(0);                // pořadí psaní, ať starší šifrování nepřepíše novější
     var stavUprav = React.useState(!props.value), upravuje = stavUprav[0], setUpravuje = stavUprav[1];
     var stavTextu = React.useState(''), text = stavTextu[0], setText = stavTextu[1];
-    var chyba = text ? chybaOdkazu(text) : null;
+    var chyba = text ? chybaOdkazu(text, sluzba) : null;
 
     React.useImperativeHandle(props.ref, function () {
       return { isValid: function () { return chyba ? { error: { message: chyba } } : true; } };
@@ -42,7 +54,7 @@
       var novy = e.target.value.trim();
       var poradi = ++posledni.current;
       setText(novy);
-      if (!novy || chybaOdkazu(novy)) { props.onChange(''); return; }
+      if (!novy || chybaOdkazu(novy, sluzba)) { props.onChange(''); return; }
       zasifruj(novy).then(function (sifra) { if (poradi === posledni.current) props.onChange(sifra); });
     }
     function zpet() { posledni.current++; setText(''); setUpravuje(false); props.onChange(puvodni.current); }
@@ -59,7 +71,7 @@
       h('div', { style: radek },
         h('input', {
           id: props.forID, className: props.classNameWrapper, type: 'url', value: text, onChange: zmena,
-          placeholder: 'https://ical.booking.com/…', autoComplete: 'off', spellCheck: false,
+          placeholder: sluzba.priklad, autoComplete: 'off', spellCheck: false,
           'aria-invalid': !!chyba, style: { flex: '1 1 280px', minWidth: 0, padding: '8px', font: 'inherit' }
         }),
         puvodni.current && h('button', { type: 'button', style: tlacitko, onClick: zpet }, 'Zpět')),
@@ -68,5 +80,6 @@
           : (puvodni.current ? 'Vložte nový odkaz, nebo pole nechte prázdné a uložte. Tím se propojení zruší.' : ''))));
   }
 
-  CMS.registerFieldType({ name: 'ical', controlComponent: Pole, default: '' });
+  CMS.registerFieldType({ name: 'ical', controlComponent: Pole, default: '',
+    schema: { properties: { sluzba: { type: 'string', enum: Object.keys(SLUZBY) } } } });
 })();

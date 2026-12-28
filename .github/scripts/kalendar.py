@@ -1,8 +1,8 @@
 """Stáhne obsazenost z iCal kalendářů (Booking, Airbnb…), přidá ruční blokace
 a zapíše data/obsazenost.json, ze kterého čte kalendář na webu.
 
-Odkaz na kalendář Bookingu se zadává v administraci a je uložený zašifrovaně (booking_ical),
-protože obsahuje přístupový klíč. Další odkazy jdou dát do tajného údaje ICAL_URLS (jeden na řádek).
+Odkazy na kalendáře Bookingu a Airbnb se zadávají v administraci a jsou uložené zašifrovaně
+(booking_ical, airbnb_ical), protože obsahují přístupový klíč. Další odkazy jdou dát do tajného údaje ICAL_URLS (jeden na řádek).
 """
 import base64
 import datetime as dt
@@ -65,7 +65,7 @@ def desifruj(sifra):
 
 
 def nacti_z_webu():
-    """Poslední úspěšně stažená obsazenost, použije se při výpadku Bookingu."""
+    """Poslední úspěšně stažená obsazenost, použije se při výpadku Bookingu nebo Airbnb."""
     try:
         with urllib.request.urlopen(f"{ZIVA_DATA}?t={time.time():.0f}", timeout=20) as r:
             data = json.load(r)
@@ -76,19 +76,20 @@ def nacti_z_webu():
 
 def main():
     rucni = json.loads(RUCNI.read_text(encoding="utf-8")) if RUCNI.exists() else {}
-    zdroje = [lambda u=u.strip(): u for u in os.environ.get("ICAL_URLS", "").splitlines() if u.strip()]
-    if rucni.get("booking_ical"):
-        zdroje.append(lambda: desifruj(rucni["booking_ical"]))
+    zdroje = [("z ICAL_URLS", lambda u=u.strip(): u) for u in os.environ.get("ICAL_URLS", "").splitlines() if u.strip()]
+    for nazev, pole in (("Booking.com", "booking_ical"), ("Airbnb", "airbnb_ical")):
+        if rucni.get(pole):
+            zdroje.append((nazev, lambda pole=pole: desifruj(rucni[pole])))
 
     ted = dt.datetime.now(dt.timezone.utc)
     data = {"aktualizovano": ted.isoformat(timespec="seconds")}
     obsazeno, vypadek = [], False
-    for i, zdroj in enumerate(zdroje, 1):
+    for nazev, zdroj in zdroje:
         try:
             obsazeno += nacti_ical(zdroj())
         except Exception as e:  # noqa: BLE001
             # Text chyby může obsahovat odkaz s klíčem a záznamy běhů jsou veřejné, proto jen druh chyby
-            print(f"::warning::Kalendář č. {i} se nepodařilo načíst ({type(e).__name__} {getattr(e, 'code', '')}). Zkontrolujte odkaz v administraci.")
+            print(f"::warning::Kalendář {nazev} se nepodařilo načíst ({type(e).__name__} {getattr(e, 'code', '')}). Zkontrolujte odkaz v administraci.")
             vypadek = True
 
     if vypadek:

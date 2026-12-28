@@ -13,7 +13,7 @@ Běží zdarma na GitHub Pages na adrese **https://glampingwalden.cz**.
 | `css/style.css` | Vzhled |
 | `js/app.js` | Kalendář a odesílání formuláře (nahoře nastavení `WEB3FORMS_KEY`) |
 | `img/` | Fotky, nahrávají se v administraci |
-| `data/rucni-blokace.json` | **Ručně blokované termíny** mimo Booking, v administraci *Kalendář a obsazené termíny*. Je tu i zašifrovaný odkaz na kalendář Bookingu |
+| `data/rucni-blokace.json` | **Ručně blokované termíny** mimo Booking, v administraci *Kalendář a obsazené termíny*. Jsou tu i zašifrované odkazy na kalendáře Bookingu a Airbnb |
 | `data/obsazenost.json` | Vygenerovaná obsazenost (Booking + ruční blokace), ze které čte kalendář. Není v repozitáři |
 | `.github/scripts/web.py` | Sestaví web ze šablon a obsahu do `_site/` |
 | `.github/workflows/web.yml` | Nasazení na GitHub Pages při každé změně a každých 30 minut (obnoví kalendář) |
@@ -42,8 +42,8 @@ na webu zůstane předchozí verze. Každou změnu jde vrátit v historii commit
   do *Kalendář a obsazené termíny*. Odkaz obsahuje přístupový klíč, proto ho prohlížeč zašifruje
   (veřejný klíč je v `admin/kalendar-pole.js`) a rozšifruje ho jen úloha *Web* tajným údajem `KALENDAR_KLIC`.
   Když se `KALENDAR_KLIC` ztratí, vytvoří se nová dvojice klíčů a odkaz se zadá znovu.
-  Další kalendáře (např. Airbnb) jdou přidat do tajného údaje `ICAL_URLS`, každý odkaz na nový řádek.
-  Při výpadku Bookingu zůstanou na webu poslední známé termíny.
+  Stejně funguje pole pro Airbnb. Další kalendáře jdou přidat do tajného údaje `ICAL_URLS`, každý odkaz na nový řádek.
+  Při výpadku Bookingu nebo Airbnb zůstanou na webu poslední známé termíny.
 - **Formulář:** poptávky odesílá služba [Web3Forms](https://web3forms.com) na e-mail zadaný
   při vytvoření klíče. Klíč se vkládá do `WEB3FORMS_KEY` v `js/app.js` – je veřejný
   a e-mailovou adresu neprozradí. Bez klíče formulář ukáže chybu s telefonem.

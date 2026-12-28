@@ -54,10 +54,19 @@ singletons:
       - name: booking_ical
         label: Odkaz na kalendář z Booking.com
         widget: ical # vlastní pole, viz kalendar-pole.js
+        sluzba: booking
         required: false
         hint: >-
           V extranetu Bookingu: Ceny a dostupnost → Synchronizace kalendářů → Exportovat kalendář.
           Obsazené termíny se pak na web stahují samy. Odkaz se uloží zašifrovaně.
+      - name: airbnb_ical
+        label: Odkaz na kalendář z Airbnb
+        widget: ical
+        sluzba: airbnb
+        required: false
+        hint: >-
+          V Airbnb: Kalendář → vybrat nabídku → Dostupnost → Propojit s jinými stránkami, tam zkopírujte odkaz na kalendář Airbnb.
+          Také se uloží zašifrovaně.
       - name: obsazeno
         label: Ručně obsazené termíny
         label_singular: termín
