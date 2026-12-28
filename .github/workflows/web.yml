@@ -3,8 +3,8 @@
 # vygeneruje data/obsazenost.json, sestaví web ze šablon (sablony/) a obsahu (obsah/) a nasadí ho.
 # Obsah se upravuje v administraci na https://glampingwalden.cz/admin/.
 #
-# Odkaz na iCal vložte do Settings → Secrets and variables → Actions → New repository secret,
-# název ICAL_URLS (víc odkazů = každý na nový řádek). Bez něj kalendář ukazuje jen ruční blokace.
+# Odkaz na kalendář Bookingu se zadává v administraci. Ukládá se zašifrovaně, tajný údaj KALENDAR_KLIC ho rozšifruje.
+# Další kalendáře jdou přidat do tajného údaje ICAL_URLS (každý odkaz na nový řádek).
 name: Web
 
 on:
@@ -41,6 +41,7 @@ jobs:
       - name: Stáhnout a spojit kalendáře
         env:
           ICAL_URLS: ${{ secrets.ICAL_URLS }}
+          KALENDAR_KLIC: ${{ secrets.KALENDAR_KLIC }}
         run: python .github/scripts/kalendar.py
 
       - name: Sestavit web

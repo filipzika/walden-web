@@ -11,7 +11,7 @@
   var WEB3FORMS_KEY = '65521ddc-6f75-46e9-9ddc-dc4b51e88718';
 
   // Odkud se načítá obsazenost. Na GitHub Pages soubor průběžně aktualizuje
-  // automatická úloha .github/workflows/kalendar.yml. Na PHP hostingu dejte na první místo 'api/kalendar.php'.
+  // automatická úloha .github/workflows/web.yml. Na PHP hostingu dejte na první místo 'api/kalendar.php'.
   var KALENDAR_ZDROJE = ['data/obsazenost.json'];
 
   var MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
@@ -67,7 +67,9 @@
       if (!r.od || !r.do) return;
       for (var d = parse(r.od), konec = parse(r.do); d < konec; d = addDays(d, 1)) booked.add(iso(d));
     });
-    if (data.aktualizovano) {
+    if (data.chyba) {
+      $updated.textContent = 'Obsazenost se teď nedaří ověřit, termín vám potvrdíme e-mailem.';
+    } else if (data.aktualizovano) {
       var u = new Date(data.aktualizovano);
       $updated.textContent = isNaN(u) ? '' : 'Aktualizováno ' + u.toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
