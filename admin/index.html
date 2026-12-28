@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- V prohlížeči je uložený přístupový token, proto stránka smí komunikovat jen s GitHubem a zdroji CMS -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src blob:; frame-src blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com; manifest-src blob:; base-uri 'none'; form-action 'none'">
+  <title>Správa webu | Glamping Walden</title>
+  <style>
+    #nacitani { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; color-scheme: light dark; background: Canvas; color: CanvasText; font: 16px system-ui; }
+    #nacitani .dlouho { visibility: hidden; animation: ukaz 0s 10s forwards; }
+    @keyframes ukaz { to { visibility: visible; } }
+    body:has(.app-shell) #nacitani { display: none; }
+  </style>
+</head>
+<body>
+  <div id="nacitani">
+    <p>Načítám správu webu…</p>
+    <p class="dlouho">Trvá to déle než obvykle. Zkontrolujte připojení a načtěte stránku znovu.</p>
+  </div>
+  <!-- ^5 = opravy se instalují samy, na novou hlavní verzi se nepřejde -->
+  <script src="https://unpkg.com/@sveltia/cms@^5/dist/sveltia-cms.js"></script>
+</body>
+</html>

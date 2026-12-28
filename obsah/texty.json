@@ -1,0 +1,76 @@
+{
+  "uvod": {
+    "nadpis": "Samota v lese.\nJen vy, chatka a klid.",
+    "text": "Dřevěná chatka pro dva uprostřed lesa, s vlastní saunou, vířivkou a výhledem na hory.",
+    "fotka": "/img/890549052.webp",
+    "fotka_popis": "Chatka Glamping Walden na louce u lesa",
+    "hodnoceni_znamka": "10/10",
+    "hodnoceni_text": "hodnocení hostů na Booking.com"
+  },
+  "o_miste": {
+    "nadpis": "Glamping pro ty, kdo chtějí vypnout",
+    "text": "Walden stojí na samotě v klidném lese nad Novým Hrozenkovem. Žádní sousedé za stěnou, žádný provoz, jen šumění stromů a ráno výhled na okolní kopce.\n\nChatka je zařízená tak, aby vám nic nechybělo: velká manželská postel s ložním prádlem, kuchyňský kout, koupelna se sprchou a terasa do zahrady. Večer se můžete prohřát v sauně a pak sedět ve vířivce pod hvězdami.",
+    "fakta": [
+      { "hodnota": "2", "popis": "hosté" },
+      { "hodnota": "1", "popis": "manželská postel" },
+      { "hodnota": "15:00", "popis": "příjezd od" },
+      { "hodnota": "10:00", "popis": "odjezd do" }
+    ],
+    "fotky": [
+      { "fotka": "/img/911955963.webp", "popis": "Interiér chatky s postelí, jídelním stolem a kuchyňkou" },
+      { "fotka": "/img/890548695.webp", "popis": "Chatka s terasou, vířivkou a sudovou saunou" },
+      { "fotka": "/img/890549053.webp", "popis": "Chatka večer s rozsvícenými okny" }
+    ]
+  },
+  "vybaveni": {
+    "nadpis": "Komfort hotelu, zážitek z přírody",
+    "polozky": [
+      { "ikona": "sauna", "nadpis": "Sauna a vířivka", "text": "Sudová sauna a dřevěná vířivka jen pro vás, přímo u chatky." },
+      { "ikona": "kuchyn", "nadpis": "Kuchyňka a gril", "text": "Varná deska, lednička, konvice, kávovar a na terase plynový gril." },
+      { "ikona": "koupelna", "nadpis": "Koupelna se sprchou", "text": "Ručníky, ložní prádlo i toaletní potřeby jsou v ceně." },
+      { "ikona": "hory", "nadpis": "Výhled na hory", "text": "Terasa a zahrada s výhledem do valašských kopců." },
+      { "ikona": "auto", "nadpis": "Parkování zdarma", "text": "Parkoviště je 500 m od chatky, zbytek cesty lesem pěšky." },
+      { "ikona": "zakaz", "nadpis": "Klid a soukromí", "text": "Nekuřácké ubytování bez zvířat a večírků. Pobyt je určen pro dospělé." }
+    ]
+  },
+  "okoli": {
+    "nadpis": "Valašsko na dosah",
+    "text": "Z lesa jste za pár minut u sjezdovek, rozhleden i valašských dřevěnic. V létě turistika a kolo, v zimě lyže a běžky.",
+    "mapa": "https://mapy.cz/zakladni?q=Nov%C3%BD%20Hrozenkov%20254",
+    "vzdalenosti": [
+      { "misto": "Horský resort Jasoň", "vzdalenost": "2,6 km" },
+      { "misto": "Vlakové nádraží Nový Hrozenkov", "vzdalenost": "4,8 km" },
+      { "misto": "Zastávka Karolinka", "vzdalenost": "5 km" },
+      { "misto": "Restaurace v centru obce", "vzdalenost": "6 km" },
+      { "misto": "Raťkov", "vzdalenost": "7 km" },
+      { "misto": "Horský hotel Čarták", "vzdalenost": "11 km" },
+      { "misto": "Letiště Ostrava", "vzdalenost": "63 km" }
+    ]
+  },
+  "hodnoceni": {
+    "znamka": "10",
+    "nadpis": "Naprosto výjimečné",
+    "text": "Hodnocení hostů na Booking.com",
+    "kategorie": [
+      { "nazev": "Personál", "znamka": "10" },
+      { "nazev": "Čistota", "znamka": "10" },
+      { "nazev": "Pohodlí", "znamka": "10" },
+      { "nazev": "Vybavení", "znamka": "10" },
+      { "nazev": "Lokalita", "znamka": "10" },
+      { "nazev": "Cena a kvalita", "znamka": "10" }
+    ]
+  },
+  "kalendar": {
+    "nadpis": "Volné termíny",
+    "text": "Klikněte na den příjezdu a pak na den odjezdu. Vybraný termín se rovnou vyplní do poptávky."
+  },
+  "poptavka": {
+    "nadpis": "Pošlete nám nezávaznou poptávku",
+    "text": "Ozveme se vám s potvrzením termínu a cenou, obvykle do 24 hodin.",
+    "jazyky": "Domluvíme se česky, slovensky i anglicky."
+  },
+  "vyhledavace": {
+    "titulek": "Glamping Walden – chatka na samotě v lese | Nový Hrozenkov",
+    "popis": "Glamping Walden v Novém Hrozenkově: dřevěná glamping chatka pro dva uprostřed lesa na Valašsku, se saunou, vířivkou a výhledem na hory. Podívejte se na volné termíny a pošlete poptávku."
+  }
+}

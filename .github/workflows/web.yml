@@ -1,6 +1,7 @@
 # Nasazení webu na GitHub Pages (glampingwalden.cz).
 # Při každé změně v repozitáři a navíc každých 30 minut stáhne obsazenost z Bookingu (iCal),
-# vygeneruje data/obsazenost.json a web znovu nasadí.
+# vygeneruje data/obsazenost.json, sestaví web ze šablon (sablony/) a obsahu (obsah/) a nasadí ho.
+# Obsah se upravuje v administraci na https://glampingwalden.cz/admin/.
 #
 # Odkaz na iCal vložte do Settings → Secrets and variables → Actions → New repository secret,
 # název ICAL_URLS (víc odkazů = každý na nový řádek). Bez něj kalendář ukazuje jen ruční blokace.
@@ -29,17 +30,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/scripts/requirements.txt
+
+      - run: pip install -r .github/scripts/requirements.txt
+
       - name: Stáhnout a spojit kalendáře
         env:
           ICAL_URLS: ${{ secrets.ICAL_URLS }}
         run: python .github/scripts/kalendar.py
 
-      - name: Připravit soubory webu (bez PHP a interních souborů)
-        run: |
-          mkdir _site
-          rsync -a --exclude '.git*' --exclude '.github' --exclude '_site' \
-                   --exclude 'api' --exclude 'README.md' ./ _site/
-          touch _site/.nojekyll
+      - name: Sestavit web
+        run: python .github/scripts/web.py
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -31,10 +31,12 @@
     <h2>1. Kdo vaše údaje zpracovává</h2>
     <p>Správcem osobních údajů je provozovatel ubytování Glamping Walden:</p>
     <p class="prose__box">
-      <strong>[Jméno a příjmení provozovatele]</strong><br>
-      IČO: [doplnit, pokud je přiděleno]<br>
-      Nový Hrozenkov 254, 756 04 Nový Hrozenkov<br>
-      Telefon: <a href="tel:+420606045447">+420 606 045 447</a>
+      <strong>{{ nastaveni.provozovatel or '[Jméno a příjmení provozovatele]' }}</strong><br>
+      {% if nastaveni.ico %}
+      IČO: {{ nastaveni.ico }}<br>
+      {% endif %}
+      {{ nastaveni.adresa }}, {{ nastaveni.psc_obec }}<br>
+      Telefon: <a href="tel:{{ nastaveni.telefon|tel }}">{{ nastaveni.telefon }}</a>
     </p>
     <p>S jakýmkoli dotazem k vašim údajům nebo s uplatněním práv se na nás obraťte telefonicky nebo dopisem na uvedenou adresu.</p>
 

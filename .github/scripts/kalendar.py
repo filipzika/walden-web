@@ -57,17 +57,15 @@ def main():
     if RUCNI.exists():
         for r in json.loads(RUCNI.read_text(encoding="utf-8")).get("obsazeno", []):
             if r.get("od") and r.get("do"):
-                obsazeno.append({"od": r["od"], "do": r["do"]})
+                # Překlep v administraci nesmí nechat termín volný: prohozená data otočíme, stejná data = jedna noc
+                od, do = sorted((r["od"], r["do"]))
+                if od == do:
+                    do = (dt.date.fromisoformat(od) + dt.timedelta(days=1)).isoformat()
+                obsazeno.append({"od": od, "do": do})
 
     dnes = dt.date.today().isoformat()
     obsazeno = sorted({(r["od"], r["do"]) for r in obsazeno if r["do"] > dnes})
     obsazeno = [{"od": od, "do": do} for od, do in obsazeno]
-
-    # Čas změny zapisujeme jen při skutečné změně termínů, ať nevznikají zbytečné commity
-    puvodni = json.loads(VYSTUP.read_text(encoding="utf-8")) if VYSTUP.exists() else {}
-    if puvodni.get("obsazeno") == obsazeno:
-        print("Beze změny.")
-        return 0
 
     data = {
         "aktualizovano": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

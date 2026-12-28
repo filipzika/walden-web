@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+{# Texty a fotky se berou z obsah/*.json, upravují se na /admin/ #}
+{% set uvodni = texty.uvod.fotka|foto %}
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ texty.vyhledavace.titulek }}</title>
+  <meta name="description" content="{{ texty.vyhledavace.popis }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  {% if uvodni %}
+  <link rel="preload" as="image" href="{{ uvodni.src }}" fetchpriority="high">
+  {% endif %}
+  {% if nastaveni.zkusebni_provoz %}
+  <meta name="robots" content="noindex">
+  {% endif %}
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#obsah" class="logo" aria-label="Glamping Walden – na začátek stránky">Walden<span>glamping</span></a>
+    <button type="button" class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+      <span class="nav__toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+    </button>
+    <nav class="nav__links" id="navLinks" aria-label="Hlavní navigace">
+      <a href="#stan">Chatka</a>
+      <a href="#vybaveni">Vybavení</a>
+      <a href="#galerie">Fotky</a>
+      <a href="#okoli">Okolí</a>
+      <a href="#kalendar">Volné termíny</a>
+      <a href="#poptavka" class="btn btn--small">Poptat pobyt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="obsah" tabindex="-1">
+
+  <section class="hero">
+    <div class="hero__bg"{% if uvodni %} style="background-image:url('{{ uvodni.src }}')" role="img" aria-label="{{ texty.uvod.fotka_popis }}"{% endif %}></div>
+    <div class="wrap hero__content">
+      <h1>{{ texty.uvod.nadpis|radky }}</h1>
+      <p class="hero__lead">{{ texty.uvod.text|cz }}</p>
+      <div class="hero__actions">
+        <a href="#kalendar" class="btn">Zobrazit volné termíny</a>
+        <a href="#galerie" class="btn btn--ghost">Prohlédnout fotky</a>
+      </div>
+      <p class="hero__rating"><strong>{{ texty.uvod.hodnoceni_znamka }}</strong> {{ texty.uvod.hodnoceni_text|cz }}</p>
+    </div>
+  </section>
+
+  <section class="section" id="stan">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">O místě</p>
+        <h2>{{ texty.o_miste.nadpis|cz }}</h2>
+        {% for odstavec in texty.o_miste.text|odstavce %}
+        <p>{{ odstavec }}</p>
+        {% endfor %}
+        <ul class="facts">
+          {% for f in texty.o_miste.fakta %}
+          <li><strong>{{ f.hodnota }}</strong><span>{{ f.popis }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="gallery">
+        {% for f in texty.o_miste.fotky %}
+        {% set obr = f.fotka|foto %}
+        <figure class="gallery__item{{ " gallery__item--tall" if loop.first }}{{ " is-missing" if not obr }}">{% if obr %}<img width="{{ obr.w }}" height="{{ obr.h }}" src="{{ obr.nahled }}" alt="{{ f.popis }}" loading="lazy">{% endif %}</figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="vybaveni">
+    <div class="wrap">
+      <p class="eyebrow">Vybavení</p>
+      <h2>{{ texty.vybaveni.nadpis|cz }}</h2>
+      <div class="features">
+        {% for p in texty.vybaveni.polozky %}
+        <article class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ p.ikona|ikona }}"/></svg>
+          <h3>{{ p.nadpis|cz }}</h3>
+          <p>{{ p.text|cz }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galerie">
+    <div class="wrap">
+      <p class="eyebrow">Fotogalerie</p>
+      <h2>{{ galerie.nadpis|cz }}</h2>
+      <div class="photos">
+        {% for f in galerie.fotky %}
+        {% set obr = f.fotka|foto %}
+        {% if obr %}
+        <button type="button" class="photos__item" data-full="{{ obr.src }}"><img width="{{ obr.w }}" height="{{ obr.h }}" src="{{ obr.nahled }}" alt="{{ f.popis }}" loading="lazy"></button>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="okoli">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Okolí</p>
+        <h2>{{ texty.okoli.nadpis|cz }}</h2>
+        <p>{{ texty.okoli.text|cz }}</p>
+        <a class="btn btn--ghost btn--dark" href="{{ texty.okoli.mapa }}" target="_blank" rel="noopener">Otevřít v Mapy.cz</a>
+      </div>
+      <ul class="distances">
+        {% for v in texty.okoli.vzdalenosti %}
+        <li><span>{{ v.misto|cz }}</span><strong>{{ v.vzdalenost }}</strong></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="reviews" aria-labelledby="reviewsTitle">
+    <div class="wrap reviews__inner">
+      <div class="reviews__score">
+        <strong>{{ texty.hodnoceni.znamka }}</strong>
+        <div>
+          <h2 id="reviewsTitle">{{ texty.hodnoceni.nadpis|cz }}</h2>
+          <p>{{ texty.hodnoceni.text|cz }}</p>
+        </div>
+      </div>
+      <ul class="reviews__list" aria-label="Hodnocení podle kategorií">
+        {% for k in texty.hodnoceni.kategorie %}
+        <li>{{ k.nazev }} <b>{{ k.znamka }}</b></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="kalendar">
+    <div class="wrap">
+      <p class="eyebrow">Dostupnost</p>
+      <h2>{{ texty.kalendar.nadpis|cz }}</h2>
+      <p class="section__lead">{{ texty.kalendar.text|cz }}</p>
+
+      <div class="calendar" id="calendar">
+        <div class="calendar__head">
+          <button type="button" class="calendar__nav" id="calPrev" aria-label="Předchozí měsíc">&#8249;</button>
+          <div class="calendar__months" id="calMonths"></div>
+          <button type="button" class="calendar__nav" id="calNext" aria-label="Další měsíc">&#8250;</button>
+        </div>
+        <div class="calendar__foot">
+          <div class="calendar__legend">
+            <span><i class="dot dot--free"></i>Volno</span>
+            <span><i class="dot dot--booked"></i>Obsazeno</span>
+            <span><i class="dot dot--selected"></i>Váš výběr</span>
+          </div>
+          <span class="calendar__updated" id="calUpdated"></span>
+        </div>
+        <div class="calendar__summary" id="calSummary" aria-live="polite">Vyberte den příjezdu.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="poptavka">
+    <div class="wrap split split--form">
+      <div>
+        <p class="eyebrow">Poptávka</p>
+        <h2>{{ texty.poptavka.nadpis|cz }}</h2>
+        <p>{{ texty.poptavka.text|cz }}</p>
+        <div class="contact">
+          <p><strong>Glamping Walden</strong><br>{{ nastaveni.adresa }}<br>{{ nastaveni.psc_obec }}</p>
+          <p>Telefon: <a class="tel" href="tel:{{ nastaveni.telefon|tel }}">{{ nastaveni.telefon }}</a></p>
+          <p class="muted">{{ texty.poptavka.jazyky|cz }}</p>
+        </div>
+      </div>
+
+      <form class="form" id="form" novalidate aria-describedby="fNote">
+        <p class="form__req muted"><span aria-hidden="true">*</span> povinné údaje</p>
+        <label>Jméno a příjmení <span class="req" aria-hidden="true">*</span>
+          <input type="text" name="jmeno" autocomplete="name" required>
+        </label>
+        <div class="form__row form__row--2">
+          <label>E-mail <span class="req" aria-hidden="true">*</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Telefon
+            <input type="tel" name="telefon" autocomplete="tel">
+          </label>
+        </div>
+        <div class="form__row form__row--3">
+          <label>Příjezd <span class="req" aria-hidden="true">*</span>
+            <input type="date" name="prijezd" id="fPrijezd" required>
+          </label>
+          <label>Odjezd <span class="req" aria-hidden="true">*</span>
+            <input type="date" name="odjezd" id="fOdjezd" required>
+          </label>
+          <label>Počet hostů
+            <select name="hoste">
+              <option value="2">2 dospělí</option>
+              <option value="1">1 dospělý</option>
+            </select>
+          </label>
+        </div>
+        <label>Zpráva <span class="muted">(nepovinné)</span>
+          <textarea name="zprava" rows="4" placeholder="Např. čas příjezdu, speciální přání, dárkový pobyt…"></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">Nevyplňujte<input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" class="btn btn--full" id="fSubmit">Odeslat poptávku</button>
+        <p class="form__note muted" id="fNote">Údaje z poptávky použijeme jen k jejímu vyřízení. Podrobnosti najdete v <a href="ochrana-osobnich-udaju.html">zásadách zpracování osobních údajů</a>.</p>
+        <p class="form__msg" id="fMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year"></span> Glamping Walden · {{ nastaveni.adresa }}</p>
+    <p><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a> · <a href="{{ nastaveni.booking }}" target="_blank" rel="noopener">Najdete nás i na Booking.com</a></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotogalerie" hidden>
+  <button type="button" class="lightbox__close" aria-label="Zavřít">&times;</button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Předchozí fotka">&#8249;</button>
+  <img alt="">
+  <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Další fotka">&#8250;</button>
+</div>
+
+{% if nastaveni.zkusebni_provoz %}
+<dialog class="notice" id="testNotice" aria-labelledby="testNoticeTitle" aria-describedby="testNoticeText">
+  <p class="notice__tag">Zkušební provoz</p>
+  <h2 id="testNoticeTitle">Tento web se teprve připravuje</h2>
+  <div id="testNoticeText">
+    <p>Stránka je ve fázi testování a není plně funkční. <strong>Volné termíny v kalendáři zatím neodpovídají skutečnosti.</strong></p>
+    <p>Pro rezervaci použijte Booking.com, nebo nám zavolejte na <a href="tel:{{ nastaveni.telefon|tel }}">{{ nastaveni.telefon|pevne }}</a>.</p>
+  </div>
+  <div class="notice__actions">
+    <a class="btn btn--dark" href="{{ nastaveni.booking }}" target="_blank" rel="noopener">Rezervovat na Booking.com</a>
+    <button type="button" class="btn" id="testNoticeClose" autofocus>Rozumím, pokračovat</button>
+  </div>
+</dialog>
+{% endif %}
+
+<script src="js/app.js?v=8"></script>
+</body>
+</html>

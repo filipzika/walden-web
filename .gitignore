@@ -14,3 +14,7 @@ css/style-v2.css
 .vscode/
 .DS_Store
 Thumbs.db
+_site/
+__pycache__/
+# vytváří ho .github/scripts/kalendar.py
+data/obsazenost.json

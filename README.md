@@ -7,16 +7,32 @@ Běží zdarma na GitHub Pages na adrese **https://glampingwalden.cz**.
 
 | Soubor | Účel |
 |---|---|
-| `index.html` | Stránka |
+| `admin/` | **Administrace** na https://glampingwalden.cz/admin/ ([Sveltia CMS](https://sveltiacms.app)), pole se nastavují v `admin/config.yml` |
+| `obsah/` | Texty, fotogalerie, kontakt a nastavení. Zapisuje sem administrace |
+| `sablony/` | Šablony stránek (HTML s [Jinja](https://jinja.palletsprojects.com)), do kterých se obsah doplní |
 | `css/style.css` | Vzhled |
-| `js/app.js` | Kalendář a odesílání formuláře (nahoře nastavení `WEB3FORMS_KEY`, `KONTAKT_TELEFON`) |
-| `img/` | Fotky (úvodní je `890549052.jpg`, galerie v `index.html` v sekci `#galerie`) |
-| `data/rucni-blokace.json` | **Ručně blokované termíny** mimo Booking – sem zapisujte vlastní rezervace |
-| `data/obsazenost.json` | Vygenerovaná obsazenost (Booking + ruční blokace), ze které čte kalendář – ručně neupravovat |
+| `js/app.js` | Kalendář a odesílání formuláře (nahoře nastavení `WEB3FORMS_KEY`) |
+| `img/` | Fotky, nahrávají se v administraci |
+| `data/rucni-blokace.json` | **Ručně blokované termíny** mimo Booking, v administraci *Obsazené termíny* |
+| `data/obsazenost.json` | Vygenerovaná obsazenost (Booking + ruční blokace), ze které čte kalendář. Není v repozitáři |
+| `.github/scripts/web.py` | Sestaví web ze šablon a obsahu do `_site/` |
 | `.github/workflows/web.yml` | Nasazení na GitHub Pages při každé změně a každých 30 minut (obnoví kalendář) |
 | `.github/scripts/kalendar.py` | Stáhne iCal z Bookingu a spojí ho s ručními blokacemi |
-| `ochrana-osobnich-udaju.html` | Zásady zpracování osobních údajů (odkaz pod formulářem a v patičce) |
+| `sablony/ochrana-osobnich-udaju.html` | Zásady zpracování osobních údajů (odkaz pod formulářem a v patičce) |
 | `api/` | Varianta pro PHP webhosting (na GitHub Pages se nenasazuje) |
+
+## Administrace
+
+Na https://glampingwalden.cz/admin/ se dají měnit texty, fotky, kontakt, obsazené termíny
+i vypnout zkušební provoz. Uložení vytvoří commit a web se do pár minut sám přestaví.
+
+**Přihlášení:** tlačítkem pro přihlášení tokenem. Token vytvoříte na GitHubu v
+[Settings → Developer settings → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new):
+*Only select repositories* → `walden-web`, oprávnění *Contents: Read and write*.
+Token se ukládá jen v prohlížeči. Nikomu ho neposílejte, a když unikne, na GitHubu ho smažte.
+
+**Když se změna neprojeví:** podívejte se do záložky *Actions*. Když sestavení skončí chybou,
+na webu zůstane předchozí verze. Každou změnu jde vrátit v historii commitů.
 
 ## Jak web funguje na GitHub Pages
 
@@ -34,20 +50,22 @@ Běží zdarma na GitHub Pages na adrese **https://glampingwalden.cz**.
 
 ## Co doplnit
 
-1. **`ochrana-osobnich-udaju.html`** – jméno provozovatele a IČO (oddíl 1).
+1. **Administrace → Kontakt a nastavení** – jméno provozovatele a případně IČO.
 2. **Web3Forms** – v nastavení formuláře zkraťte dobu uchování poptávek (zásady slibují nejvýše 3 roky).
-3. Fotky – další stačí přidat do `img/` a do sekce `#galerie` v `index.html`.
+3. **Administrace → Kontakt a nastavení** – před spuštěním vypnout *Zkušební provoz*.
 
 ## Varianta pro PHP webhosting
 
 Složka `api/` umí totéž na běžném hostingu s PHP 7.4+ a funkcí `mail()`.
+Nahrajte obsah sestavené složky `_site/` a k němu `api/`.
 Zkopírujte `api/config.example.php` jako `api/config.php` a vyplňte ho, v `js/app.js` nechte
 `WEB3FORMS_KEY` prázdný a do `KALENDAR_ZDROJE` přidejte na první místo `'api/kalendar.php'`.
 
 ## Lokální náhled
 
 ```powershell
-python -m http.server 8123
+pip install -r .github/scripts/requirements.txt
+python .github/scripts/web.py --nahled
 ```
 
-Pak otevřít http://localhost:8123.
+Pak otevřít http://localhost:8123. Po změně šablony nebo obsahu příkaz spusťte znovu.

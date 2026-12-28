@@ -1,4 +1,3 @@
 {
-  "poznamka": "Ručně blokované termíny mimo Booking (např. vlastní rezervace po telefonu). 'od' = den příjezdu, 'do' = den odjezdu (ten už je volný). Příklad: { \"od\": \"2027-03-05\", \"do\": \"2027-03-07\" }",
   "obsazeno": []
 }

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var KONTAKT_TELEFON = '+420 606 045 447'; // záložní kontakt při chybě odeslání
+  var KONTAKT_TELEFON = document.querySelector('.contact .tel').textContent; // záložní kontakt při chybě odeslání, mění se v administraci
   var MESICU_DOPREDU = 18;                   // jak daleko dopředu lze listovat
 
   // Odesílání poptávek na statickém hostingu (GitHub Pages) přes Web3Forms.

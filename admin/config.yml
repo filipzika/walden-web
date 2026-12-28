@@ -1,0 +1,243 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Administrace webu (Sveltia CMS) na https://glampingwalden.cz/admin/
+# Názvy polí (name) musí odpovídat obsah/*.json a šablonám ve sablony/.
+
+backend:
+  name: github
+  repo: filipzika/walden-web
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: 'Administrace: {{collection}} {{slug}}'
+    update: 'Administrace: {{collection}} {{slug}}'
+    uploadMedia: 'Administrace: nahrána fotka {{path}}'
+    updateMedia: 'Administrace: upravena fotka {{path}}'
+    deleteMedia: 'Administrace: smazána fotka {{path}}'
+
+app_title: Správa webu Glamping Walden
+site_url: https://glampingwalden.cz
+display_url: https://glampingwalden.cz
+
+media_folder: img
+public_folder: /img
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1800
+        height: 1800
+  # Cizí fotobanky by zablokovalo zabezpečení stránky
+  stock_assets: false
+  image_creation:
+    methods: [camera]
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+editor:
+  preview: false
+
+output:
+  json:
+    indent_size: 2
+
+singletons:
+  - name: blokace
+    label: Obsazené termíny
+    icon: event_busy
+    file: data/rucni-blokace.json
+    fields:
+      - name: obsazeno
+        label: Ručně obsazené termíny
+        label_singular: termín
+        widget: list
+        required: false
+        add_to_top: true
+        collapsed: auto
+        summary: "{{od | date('D. M. YYYY')}} až {{do | date('D. M. YYYY')}}"
+        hint: >-
+          Sem patří rezervace mimo Booking.com, třeba po telefonu. Seznam je veřejně dohledatelný,
+          proto se do něj jména hostů nezapisují.
+        fields:
+          - { name: od, label: Den příjezdu, widget: datetime, type: date, format: YYYY-MM-DD }
+          - name: do
+            label: Den odjezdu
+            widget: datetime
+            type: date
+            format: YYYY-MM-DD
+            hint: Noc před odjezdem je poslední obsazená. V den odjezdu už může přijet další host.
+
+  - name: galerie
+    label: Fotogalerie
+    icon: photo_library
+    file: obsah/galerie.json
+    fields:
+      - { name: nadpis, label: Nadpis }
+      - name: fotky
+        label: Fotky
+        label_singular: fotku
+        widget: list
+        collapsed: true
+        summary: '{{popis}}'
+        thumbnail: fotka
+        min: 1
+        hint: Pořadí změníte přetažením. Nahrané fotky se samy zmenší.
+        fields:
+          - { name: fotka, label: Fotka, widget: image, choose_url: false }
+          - { name: popis, label: Popis fotky, hint: 'Krátce, co na fotce je. Čtou ho vyhledávače a nevidomí návštěvníci.' }
+
+  - name: texty
+    label: Texty stránky
+    icon: edit_note
+    file: obsah/texty.json
+    fields:
+      - name: uvod
+        label: Úvod
+        widget: object
+        collapsed: true
+        fields:
+          - { name: nadpis, label: Hlavní nadpis, widget: text, hint: Každý řádek se na webu zobrazí jako nový řádek. }
+          - { name: text, label: Text pod nadpisem, widget: text }
+          - { name: fotka, label: Velká fotka na pozadí, widget: image, choose_url: false }
+          - { name: fotka_popis, label: Popis fotky }
+          - { name: hodnoceni_znamka, label: Známka hodnocení }
+          - { name: hodnoceni_text, label: Text hodnocení }
+      - name: o_miste
+        label: O místě
+        widget: object
+        collapsed: true
+        fields:
+          - { name: nadpis, label: Nadpis }
+          - { name: text, label: Text, widget: text, hint: Prázdný řádek začne nový odstavec. }
+          - name: fakta
+            label: Údaje v rámečcích
+            label_singular: údaj
+            widget: list
+            collapsed: true
+            summary: '{{hodnota}} {{popis}}'
+            hint: Počet hostů, postel, čas příjezdu a odjezdu.
+            fields:
+              - { name: hodnota, label: Hodnota }
+              - { name: popis, label: Popis }
+          - name: fotky
+            label: Fotky vedle textu
+            label_singular: fotku
+            widget: list
+            collapsed: true
+            summary: '{{popis}}'
+            thumbnail: fotka
+            min: 3
+            max: 3
+            hint: Přesně tři, první se zobrazí na výšku.
+            fields:
+              - { name: fotka, label: Fotka, widget: image, choose_url: false }
+              - { name: popis, label: Popis fotky }
+      - name: vybaveni
+        label: Vybavení
+        widget: object
+        collapsed: true
+        fields:
+          - { name: nadpis, label: Nadpis }
+          - name: polozky
+            label: Položky
+            label_singular: položku
+            widget: list
+            collapsed: true
+            summary: '{{nadpis}}'
+            hint: Nejlépe vypadá počet dělitelný třemi.
+            fields:
+              - name: ikona
+                label: Ikona
+                widget: select
+                default: hvezda
+                options:
+                  - { label: Sauna a pára, value: sauna }
+                  - { label: Příbor, value: kuchyn }
+                  - { label: Koupelna, value: koupelna }
+                  - { label: Hory, value: hory }
+                  - { label: Auto, value: auto }
+                  - { label: Zákaz, value: zakaz }
+                  - { label: Wi-Fi, value: wifi }
+                  - { label: Postel, value: postel }
+                  - { label: Hvězda, value: hvezda }
+                  - { label: Srdce, value: srdce }
+              - { name: nadpis, label: Nadpis }
+              - { name: text, label: Text, widget: text }
+      - name: okoli
+        label: Okolí
+        widget: object
+        collapsed: true
+        fields:
+          - { name: nadpis, label: Nadpis }
+          - { name: text, label: Text, widget: text }
+          - { name: mapa, label: Odkaz na mapu, type: url }
+          - name: vzdalenosti
+            label: Vzdálenosti
+            label_singular: místo
+            widget: list
+            collapsed: true
+            summary: '{{misto}} ({{vzdalenost}})'
+            fields:
+              - { name: misto, label: Místo }
+              - { name: vzdalenost, label: Vzdálenost }
+      - name: hodnoceni
+        label: Hodnocení hostů
+        widget: object
+        collapsed: true
+        fields:
+          - { name: znamka, label: Celková známka }
+          - { name: nadpis, label: Nadpis }
+          - { name: text, label: Zdroj hodnocení }
+          - name: kategorie
+            label: Kategorie
+            label_singular: kategorii
+            widget: list
+            collapsed: true
+            summary: '{{nazev}}: {{znamka}}'
+            fields:
+              - { name: nazev, label: Název }
+              - { name: znamka, label: Známka }
+      - name: kalendar
+        label: Kalendář
+        widget: object
+        collapsed: true
+        fields:
+          - { name: nadpis, label: Nadpis }
+          - { name: text, label: Text, widget: text }
+      - name: poptavka
+        label: Poptávka
+        widget: object
+        collapsed: true
+        fields:
+          - { name: nadpis, label: Nadpis }
+          - { name: text, label: Text, widget: text }
+          - { name: jazyky, label: Věta o jazycích }
+      - name: vyhledavace
+        label: Vyhledávače
+        widget: object
+        collapsed: true
+        hint: Takhle se web ukáže ve výsledcích Googlu.
+        fields:
+          - { name: titulek, label: Titulek }
+          - { name: popis, label: Popis, widget: text }
+
+  - name: nastaveni
+    label: Kontakt a nastavení
+    icon: settings
+    file: obsah/nastaveni.json
+    fields:
+      - name: zkusebni_provoz
+        label: Zkušební provoz
+        widget: boolean
+        required: false
+        hint: Zapnuto = návštěvníci uvidí upozornění, že se web připravuje, a vyhledávače ho nezobrazí. Před spuštěním vypněte.
+      - { name: telefon, label: Telefon, hint: 'I s předvolbou, např. +420 123 456 789.' }
+      - { name: adresa, label: Ulice nebo obec a číslo }
+      - { name: psc_obec, label: PSČ a obec }
+      - { name: booking, label: Odkaz na Booking.com, type: url }
+      - { name: provozovatel, label: Jméno provozovatele, required: false, hint: Zobrazí se v zásadách ochrany osobních údajů. }
+      - { name: ico, label: IČO, required: false, hint: 'Když ho nemáte, nechte prázdné.' }
