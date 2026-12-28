@@ -26,10 +26,13 @@ Běží zdarma na GitHub Pages na adrese **https://glampingwalden.cz**.
 Na https://glampingwalden.cz/admin/ se dají měnit texty, fotky, kontakt, obsazené termíny
 i vypnout zkušební provoz. Uložení vytvoří commit a web se do pár minut sám přestaví.
 
-**Přihlášení:** tlačítkem pro přihlášení tokenem. Token vytvoříte na GitHubu v
-[Settings → Developer settings → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new):
-*Only select repositories* → `walden-web`, oprávnění *Contents: Read and write*.
-Token se ukládá jen v prohlížeči. Nikomu ho neposílejte, a když unikne, na GitHubu ho smažte.
+**Přihlášení:** jménem a heslem. Ověřuje je služba [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions)
+na Cloudflare (Workers & Pages → `sveltia-cms-additions`), její nastavení je v soukromém repozitáři `sveltia-cms-additions`.
+Další lidi přidáte v administraci v části *Administration*.
+
+**Zapomenuté heslo:** na přihlašovací stránce administrace zvolte „Použít tajný klíč správce“, zadejte `ADMIN_SECRET`
+a heslo si nastavte znovu. Když se `ADMIN_SECRET` ztratí, zadejte v Cloudflare nový a připojte GitHub znovu.
+`ADMIN_SECRET` nikdy neukládejte do repozitáře ani nikomu neposílejte.
 
 **Když se změna neprojeví:** podívejte se do záložky *Actions*. Když sestavení skončí chybou,
 na webu zůstane předchozí verze. Každou změnu jde vrátit v historii commitů.

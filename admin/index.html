@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <!-- V prohlížeči je uložený přístupový token, proto stránka smí komunikovat jen s GitHubem a zdroji CMS -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src blob:; frame-src blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com; manifest-src blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src blob:; frame-src blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com https://sveltia-cms-additions.filip-zika.workers.dev wss://sveltia-cms-additions.filip-zika.workers.dev; manifest-src blob:; base-uri 'none'; form-action https://github.com">
   <title>Správa webu | Glamping Walden</title>
   <style>
     #nacitani { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; color-scheme: light dark; background: Canvas; color: CanvasText; font: 16px system-ui; }

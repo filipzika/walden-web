@@ -6,7 +6,8 @@ backend:
   name: github
   repo: filipzika/walden-web
   branch: main
-  auth_methods: [token]
+  auth_type: additions # přihlášení jménem a heslem přes službu na Cloudflare, viz README
+  base_url: https://sveltia-cms-additions.filip-zika.workers.dev
   commit_messages:
     create: 'Administrace: {{collection}} {{slug}}'
     update: 'Administrace: {{collection}} {{slug}}'
